@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Island {
+  id           Int     @id @default(autoincrement())
+  pageid       Int     @unique
+  name         String
+  visited      Boolean @default(false)
+  isAccessible Boolean @default(true)
+
+  @@map("islands")
+}
